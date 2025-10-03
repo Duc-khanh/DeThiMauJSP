@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Homestay</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+
+<h2 class="mb-4">Danh sách Homestay</h2>
+
+<a th:href="@{/homestays/create}" class="btn btn-success mb-3">+ Thêm mới Homestay</a>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên Homestay</th>
+        <th>Thành phố</th>
+        <th>Giá</th>
+        <th>Số phòng ngủ</th>
+        <th>Số phòng vệ sinh</th>
+        <th>Thao tác</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="hs : ${homestays}">
+        <td th:text="${hs.maHomestay}"></td>
+        <td th:text="${hs.tenHomestay}"></td>
+        <td th:text="${hs.thanhPho.tenThanhPho}"></td>
+        <td th:text="${hs.gia}"></td>
+        <td th:text="${hs.soPhongNgu}"></td>
+        <td th:text="${hs.soPhongVeSinh}"></td>
+        <td>
+            <a th:href="@{/homestays/edit/{id}(id=${hs.maHomestay})}" class="btn btn-primary btn-sm">Sửa</a>
+            <a th:href="@{/homestays/delete/{id}(id=${hs.maHomestay})}" class="btn btn-danger btn-sm"
+               onclick="return confirm('Bạn có chắc muốn xóa?');">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
