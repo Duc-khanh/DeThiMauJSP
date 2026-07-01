@@ -23,8 +23,9 @@
             <option th:each="city : ${cities}"
                     th:value="${city.maThanhPho}"
                     th:text="${city.tenThanhPho}">
-            </option>
+            </option
         </select>
+
 
     </div>
 
